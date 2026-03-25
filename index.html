@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot the Clickbait</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="game-wrapper">
+    <div class="app-container">
+        
+        <div id="start-screen" class="screen">
+            <div class="header-section">
+                <h1 class="brand-title">Spot the <br>Clickbait <span class="flip-icon">🔍</span></h1>
+            </div>
+            <div class="hero-area">
+                <div class="big-emoji">🧐</div>
+            </div>
+            <div class="action-section">
+                <div class="info-frame">
+                    <p>ทายว่าข่าวนี้เป็นคลิกเบตหรือไม่!</p>
+                </div>
+                <button class="btn-main btn-green" onclick="startGame()">▶ เริ่มเล่น</button>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <div class="step-indicator">ข้อที่ <span id="current-idx">1</span> / 5</div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-bar"></div>
+                </div>
+            </div>
+            <div class="main-quiz-area">
+                <div class="question-card">
+                    <p id="question-text">กำลังโหลดคำถาม...</p>
+                </div>
+            </div>
+            <div class="footer-area">
+                <div id="choices-area">
+                    <button class="btn-main btn-blue" onclick="answer(true)">ใช่! (Clickbait)</button>
+                    <button class="btn-main btn-red" onclick="answer(false)">ไม่ใช่</button>
+                </div>
+                <div id="feedback-area" class="hidden">
+                    <div class="feedback-box">
+                        <div id="status-pill" class="pill">✔ ถูกต้อง!</div>
+                        <p id="explain-text">คำอธิบาย...</p>
+                    </div>
+                    <button class="btn-main btn-next" onclick="nextQuestion()">➡ ข้อต่อไป</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen hidden">
+            <h2 class="brand-title">ผลลัพธ์</h2>
+            <div class="score-container">
+                <div class="score-circle">
+                    <span id="total-score">0</span>
+                    <small>/ 5</small>
+                </div>
+            </div>
+            
+            <div id="answer-summary" class="summary-list"></div>
+
+            <button class="btn-main btn-yellow" onclick="restartGame()">🔄 เล่นอีกครั้ง</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
